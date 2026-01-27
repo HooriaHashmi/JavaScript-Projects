@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Timeout Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container" id="app">
+        <header>
+            <h1>Dashboard</h1>
+            <div class="user-info">
+                <span>Welcome, User</span>
+                <button id="logout-btn" class="btn secondary">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="content-card">
+                <h2>Secure Content</h2>
+                <p>This is a protected area. You will be automatically logged out after a period of inactivity.</p>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span id="timer-display">Session Active</span>
+                </div>
+                <p class="instruction">Move your mouse or press a key to keep the session alive.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Screen (Hidden by default, shown after logout) -->
+    <div class="container hidden" id="login-screen">
+        <div class="login-card">
+            <h2>Session Expired</h2>
+            <p>You have been logged out due to inactivity.</p>
+            <button id="login-btn" class="btn primary">Log In Again</button>
+        </div>
+    </div>
+
+    <!-- Warning Modal -->
+    <div id="timeout-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Are you still there?</h3>
+            <p>Your session will expire in <span id="countdown">10</span> seconds.</p>
+            <div class="modal-actions">
+                <button id="stay-logged-in-btn" class="btn primary">Keep me signed in</button>
+                <button id="modal-logout-btn" class="btn secondary">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

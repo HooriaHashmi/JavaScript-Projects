@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Sanitizer Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🛡️ Input Sanitizer Demo</h1>
+            <p>Visualizing how to neutralize dangerous Cross-Site Scripting (XSS) attacks.</p>
+        </header>
+
+        <section class="input-section">
+            <label for="user-input">Enter Text (Try HTML scripts like
+                &lt;script&gt;alert('XSS')&lt;/script&gt;):</label>
+            <div class="input-group">
+                <input type="text" id="user-input" placeholder="<script>alert('hacked')</script>"
+                    value="<img src=x onerror=alert('XSS')>">
+                <button id="sanitize-btn">Sanitize Input</button>
+            </div>
+        </section>
+
+        <section class="comparison-grid">
+            <!-- Unsafe Column -->
+            <div class="card danger">
+                <div class="card-header">
+                    <h2>❌ Unsafe (Raw HTML)</h2>
+                    <span class="badge danger">Vulnerable</span>
+                </div>
+                <div class="description">
+                    <p>The browser interprets tags. Scripts execute, styles break layout.</p>
+                </div>
+                <div class="output-box" id="unsafe-output">
+                    <!-- Content injected here -->
+                </div>
+                <div class="code-preview">
+                    <small>Rendered Code:</small>
+                    <code id="unsafe-code"></code>
+                </div>
+            </div>
+
+            <!-- Safe Column -->
+            <div class="card safe">
+                <div class="card-header">
+                    <h2>✅ Sanitized (Escaped)</h2>
+                    <span class="badge safe">Secure</span>
+                </div>
+                <div class="description">
+                    <p>Special characters are converted to HTML entities. Browsers display text safely.</p>
+                </div>
+                <div class="output-box" id="safe-output">
+                    <!-- Content injected here -->
+                </div>
+                <div class="code-preview">
+                    <small>Rendered Code:</small>
+                    <code id="safe-code"></code>
+                </div>
+            </div>
+        </section>
+
+        <section class="logs-section">
+            <h3>Sanitization Logs</h3>
+            <ul id="log-list">
+                <!-- Logs will appear here -->
+            </ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

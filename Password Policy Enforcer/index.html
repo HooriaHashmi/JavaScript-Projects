@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Policy Enforcer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Icon library (Phosphor Icons or FontAwesome could be used, using simple SVG or entities for now to keep it dependency-free) -->
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🔐 Password Policy</h1>
+            <p>Create a secure password to continue.</p>
+        </header>
+
+        <div class="input-group">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" placeholder="Enter your password">
+                <button type="button" id="toggle-visibility" aria-label="Toggle password visibility">
+                    👁️
+                </button>
+            </div>
+            <div class="strength-meter">
+                <div class="strength-bar" id="strength-bar"></div>
+            </div>
+            <span id="strength-text">Weak</span>
+        </div>
+
+        <div class="requirements-card">
+            <h3>Requirements</h3>
+            <ul class="requirements-list">
+                <li id="req-length" class="requirement">
+                    <span class="icon">⚪</span>
+                    <span>At least 8 characters</span>
+                </li>
+                <li id="req-uppercase" class="requirement">
+                    <span class="icon">⚪</span>
+                    <span>One uppercase letter</span>
+                </li>
+                <li id="req-lowercase" class="requirement">
+                    <span class="icon">⚪</span>
+                    <span>One lowercase letter</span>
+                </li>
+                <li id="req-number" class="requirement">
+                    <span class="icon">⚪</span>
+                    <span>One number</span>
+                </li>
+                <li id="req-special" class="requirement">
+                    <span class="icon">⚪</span>
+                    <span>One special character (!@#$%^&*)</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
